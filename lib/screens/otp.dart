@@ -14,31 +14,35 @@ class _OtpScreenState extends State<OtpScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+
     return Scaffold(
       backgroundColor: const Color(0xFF05A090),
       body: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.symmetric(
+          horizontal: size.width * 0.07,
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
+            Text(
               "Verify OTP",
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 30,
+                fontSize: size.width * 0.09,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
               ),
             ),
 
-            const SizedBox(height: 30),
+            SizedBox(height: size.height * 0.04),
 
             TextField(
               controller: otpCtrl,
               keyboardType: TextInputType.number,
               maxLength: 4,
               decoration: InputDecoration(
+                counterText: "",
                 filled: true,
                 fillColor: Colors.white,
                 hintText: "Enter OTP",
@@ -48,13 +52,13 @@ class _OtpScreenState extends State<OtpScreen> {
               ),
             ),
 
-            const SizedBox(height: 20),
+            SizedBox(height: size.height * 0.03),
 
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: const Color(0xFF05A090),
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                minimumSize: Size(double.infinity, size.height * 0.065),
               ),
               onPressed: () {
                 if (otpCtrl.text == mockOtp) {
@@ -68,7 +72,10 @@ class _OtpScreenState extends State<OtpScreen> {
                   );
                 }
               },
-              child: const Text("Verify OTP"),
+              child: const Text(
+                "Verify OTP",
+                style: TextStyle(fontSize: 16),
+              ),
             ),
           ],
         ),

@@ -19,8 +19,9 @@ class _SplashState extends State<Splash> {
     super.initState();
     _startAnimation();
   }
+
   void _startAnimation() {
-    Timer.periodic(const Duration(milliseconds: 200), (timer) {
+    Timer.periodic(const Duration(milliseconds: 180), (timer) {
       if (index < fullText.length) {
         setState(() {
           animatedText += fullText[index];
@@ -40,16 +41,21 @@ class _SplashState extends State<Splash> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+
     return Scaffold(
       backgroundColor: const Color(0xFF05A090),
       body: Center(
-        child: Text(
-          animatedText,
-          style: const TextStyle(
-            fontSize: 48,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-            letterSpacing: 2,
+        child: Padding(
+          padding: EdgeInsets.only(bottom: size.height * 0.10),
+          child: Text(
+            animatedText,
+            style: TextStyle(
+              fontSize: size.width * 0.12,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+              letterSpacing: 3,
+            ),
           ),
         ),
       ),
